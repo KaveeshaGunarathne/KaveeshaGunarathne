@@ -381,6 +381,13 @@
 .fact svg { flex-shrink: 0; margin-top: .15rem; color: var(--accent); }
 
 .project-list { display: grid; gap: 1rem; margin-top: 1.7rem; }
+.github-activity { margin-top: 1.5rem; padding: clamp(.85rem, 2vw, 1.25rem); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); font-size: .875rem; }
+.github-activity h3 { display: flex; align-items: center; gap: .45rem; margin-bottom: .45rem; }
+.github-events { display: grid; gap: .3rem; }
+.github-events li, .github-repositories { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .6rem; }
+.github-activity a { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; overflow-wrap: anywhere; }
+.github-events time { color: var(--muted); font-size: .8rem; }
+.github-repositories { margin-top: .65rem; }
 .project-accent {
   --accent: var(--indigo);
   --tinted-surface: color-mix(in srgb, var(--accent) 6%, var(--surface));

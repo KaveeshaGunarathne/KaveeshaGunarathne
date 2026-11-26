@@ -4,6 +4,8 @@ import { ProjectCard } from '../components/ui/ProjectCard'
 import { ProjectDialog } from '../components/ui/ProjectDialog'
 import { Reveal } from '../components/ui/Reveal'
 import { projects, type Project } from '../data/projects'
+import { profile } from '../data/profile'
+import GitHubActivity from '../components/ui/GitHubActivity'
 
 const reducedMotionQuery = '(prefers-reduced-motion: reduce)'
 
@@ -73,6 +75,7 @@ export function Projects() {
             </Reveal>
           ))}
         </div>
+        {profile.github && <GitHubActivity profileUrl={profile.github} />}
       </section>
       <ProjectDialog
         dialog={dialog}
