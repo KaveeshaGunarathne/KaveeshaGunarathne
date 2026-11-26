@@ -118,8 +118,8 @@ export function Navbar() {
         trigger?.click()
       }),
     })),
-    { label: 'GitHub', detail: 'Profile', execute: () => window.open(profile.github, '_blank', 'noopener,noreferrer') },
-    { label: 'LinkedIn', detail: 'Profile', execute: () => window.open(profile.linkedin, '_blank', 'noopener,noreferrer') },
+    ...(profile.github ? [{ label: 'GitHub', detail: 'Profile', execute: () => window.open(profile.github, '_blank', 'noopener,noreferrer') }] : []),
+    ...(profile.linkedin ? [{ label: 'LinkedIn', detail: 'Profile', execute: () => window.open(profile.linkedin, '_blank', 'noopener,noreferrer') }] : []),
     { label: 'Email', detail: profile.email, execute: () => { location.href = `mailto:${profile.email}` } },
     { label: 'Phone', detail: profile.phone.label, execute: () => { location.href = profile.phone.href } },
     { label: dark ? 'Use light theme' : 'Use dark theme', detail: 'Appearance', keywords: 'toggle switch theme', execute: switchTheme },

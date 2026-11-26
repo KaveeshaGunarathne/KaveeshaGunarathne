@@ -4,13 +4,32 @@ import tailwindcss from '@tailwindcss/vite'
 import { profile } from './src/data/profile.ts'
 
 export default defineConfig(({ mode }) => {
-  const configuredUrl = loadEnv(mode, process.cwd(), 'VITE_').VITE_SITE_URL
+  const configuredUrl = loadEnv(mode, process.cwd(), 'VITE_').VITE_SITE_URL?.trim()
   const siteUrl = configuredUrl ? new URL('/', configuredUrl) : undefined
+  if (siteUrl && (siteUrl.protocol !== 'https:' || siteUrl.username || siteUrl.password)) {
+    throw new Error('VITE_SITE_URL must be a public HTTPS origin without credentials.')
+  }
   const shareImage = siteUrl ? new URL('share-card.png', siteUrl).href : undefined
 
   return {
     plugins: [react(), tailwindcss(), {
       name: 'portfolio-metadata',
+      generateBundle() {
+        const sitemapUrl = siteUrl ? new URL('sitemap.xml', siteUrl).href : undefined
+        this.emitFile({
+          type: 'asset',
+          fileName: 'robots.txt',
+          source: sitemapUrl ? `User-agent: *\nAllow: /\nSitemap: ${sitemapUrl}\n` : 'User-agent: *\nDisallow: /\n',
+        })
+        if (siteUrl) {
+          const canonical = siteUrl.href.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          this.emitFile({
+            type: 'asset',
+            fileName: 'sitemap.xml',
+            source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${canonical}</loc></url></urlset>\n`,
+          })
+        }
+      },
       transformIndexHtml: {
         handler: () => [
           {
@@ -26,6 +45,7 @@ export default defineConfig(({ mode }) => {
             }).replace(/</g, '\\u003c'),
           },
           { tag: 'meta', attrs: { name: 'twitter:card', content: shareImage ? 'summary_large_image' : 'summary' } },
+          { tag: 'meta', attrs: { name: 'robots', content: siteUrl ? 'index, follow' : 'noindex, follow' } },
           ...(siteUrl && shareImage ? [
             { tag: 'link', attrs: { rel: 'canonical', href: siteUrl.href } },
             { tag: 'meta', attrs: { property: 'og:url', content: siteUrl.href } },
@@ -34,6 +54,7 @@ export default defineConfig(({ mode }) => {
             { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
             { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Kaveesha Gunarathne portfolio' } },
             { tag: 'meta', attrs: { name: 'twitter:image', content: shareImage } },
+            { tag: 'meta', attrs: { name: 'twitter:image:alt', content: 'Kaveesha Gunarathne portfolio' } },
           ] : []),
         ],
       },
