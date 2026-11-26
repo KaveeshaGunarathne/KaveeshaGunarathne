@@ -1,0 +1,93 @@
+import { expect, test } from '@playwright/test'
+
+test.beforeEach(async ({ page }) => {
+  await page.route('https://api.github.com/**', (route) => route.fulfill({ json: [] }))
+  await page.goto('/')
+})
+
+test('mobile navigation reaches a section and closes the menu', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.getByRole('button', { name: 'Open navigation' }).click()
+  const experience = page.getByRole('navigation').getByRole('link', { name: 'Experience' })
+  await experience.click()
+  await expect(page).toHaveURL(/#experience$/)
+  await expect(page.getByRole('button', { name: 'Open navigation' })).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.locator('nav a[href="#experience"]')).toHaveAttribute('aria-current', 'location')
+})
+
+test('theme switching persists on reload', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' })
+  const toggle = page.getByRole('button', { name: 'Dark mode' })
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+  await toggle.click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await page.reload()
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('all three case studies open and Escape restores their trigger', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.getByRole('link', { name: 'View Projects' }).click()
+  for (const title of ['EventPulse', 'LearnLink', 'Distributed Payment Consensus System']) {
+    const trigger = page.getByRole('button', { name: `Explore ${title}`, exact: true })
+    await trigger.click()
+    const dialog = page.getByRole('dialog', { name: title })
+    await expect(dialog.getByRole('heading', { name: 'Technical implementation' })).toBeVisible()
+    await expect(dialog.getByRole('link', { name: 'View on GitHub' })).toHaveAttribute('target', '_blank')
+    await expect(dialog.getByRole('button', { name: 'Close project' })).toBeFocused()
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeHidden()
+    await expect(trigger).toBeFocused()
+  }
+})
+
+test('terminal runs predefined commands, suggests matches, and recalls history', async ({ page }) => {
+  const open = page.getByRole('button', { name: 'Open developer terminal' })
+  await open.click()
+  const field = page.getByRole('textbox', { name: 'Command', exact: true })
+  const output = page.getByRole('log', { name: 'Terminal output' })
+  await expect(field).toBeFocused()
+  await field.fill('who')
+  await field.press('Tab')
+  await expect(field).toHaveValue('whoami')
+  await field.press('Enter')
+  await expect(output).toContainText('Kaveesha Gunarathne')
+  await field.press('ArrowUp')
+  await expect(field).toHaveValue('whoami')
+  await field.fill('whoami && echo arbitrary')
+  await field.press('Enter')
+  await expect(output).toContainText('Unknown command')
+  await field.fill('clear')
+  await field.press('Enter')
+  await expect(output).not.toContainText('Kaveesha Gunarathne')
+  await field.fill('exit')
+  await field.press('Enter')
+  await expect(page.getByRole('dialog')).toBeHidden()
+  await expect(open).toBeFocused()
+})
+
+test('command palette filters with the global shortcut and opens a project', async ({ page }) => {
+  const open = page.getByRole('button', { name: 'Open command palette' })
+  await open.focus()
+  await page.keyboard.press('Control+k')
+  const search = page.getByRole('combobox', { name: 'Search portfolio actions' })
+  await expect(search).toBeFocused()
+  await search.fill('no matching item')
+  await expect(page.getByRole('dialog', { name: 'Command palette' }).getByRole('status')).toContainText('No matching actions')
+  await search.press('Escape')
+  await expect(open).toBeFocused()
+  await page.keyboard.press('Meta+k')
+  await search.fill('LearnLink')
+  await search.press('ArrowDown')
+  await search.press('Enter')
+  await expect(page.getByRole('dialog', { name: 'LearnLink' })).toBeVisible()
+})
+
+test('decorative animations pause offscreen and respect reduced motion', async ({ page }) => {
+  const hero = page.locator('.hero')
+  await expect(hero).toHaveAttribute('data-decorative-active', 'true')
+  await page.locator('#projects').evaluate((element) => element.scrollIntoView({ behavior: 'instant' }))
+  await expect(hero).toHaveAttribute('data-decorative-active', 'false')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(hero.locator('.hero-mesh')).toHaveCSS('animation-name', 'none')
+})
