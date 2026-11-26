@@ -711,8 +711,8 @@ html:has(.media-dialog:modal) { overflow: hidden; }
   .project-card:hover .project-explore svg { transform: translate(3px, -3px); }
   .button:hover, .social-links a:hover svg, .contact-links a:hover svg, .footer-inner a:hover svg { transform: translateY(-2px); }
 }
-@media (min-width: 40rem) {
-  .header-inner { grid-template-columns: 1fr auto auto; gap: 1.5rem; }
+@media (min-width: 48rem) {
+  .header-inner { grid-template-columns: 1fr auto auto; gap: 1rem; }
   .menu-toggle { display: none; }
   .theme-toggle { grid-column: 3; grid-row: 1; }
   .site-nav, .site-nav[data-open="true"] {
@@ -727,8 +727,8 @@ html:has(.media-dialog:modal) { overflow: hidden; }
     box-shadow: none;
     animation: none;
   }
-  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (min-width: 40rem) { .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 48rem) {
   .hero-layout { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
   .hero-mark { display: grid; }

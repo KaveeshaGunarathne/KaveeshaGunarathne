@@ -30,7 +30,7 @@ export function ProjectCard({ project, reduced, onOpen }: ProjectCardProps) {
       <div className="project-card-body">
         <p className="project-category">{project.category}</p>
         <h3>
-          <button type="button" aria-haspopup="dialog" onClick={(event) => onOpen(project, event.currentTarget)}>
+          <button id={`open-project-${project.id}`} type="button" aria-haspopup="dialog" onClick={(event) => onOpen(project, event.currentTarget)}>
             {project.title}
           </button>
         </h3>
