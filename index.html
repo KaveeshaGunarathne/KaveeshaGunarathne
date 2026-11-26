@@ -3,13 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#fafaf9" />
+    <meta name="theme-color" content="#f8f9ff" />
+    <script>
+      try {
+        const theme = localStorage.getItem('portfolio-theme');
+        if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Kaveesha Gunarathne | Computer Science Undergraduate</title>
     <meta name="description" content="Computer Science undergraduate at SLIIT exploring software engineering, distributed systems, DevOps and reliable software development." />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kaveesha Gunarathne" />
     <meta property="og:title" content="Kaveesha Gunarathne | Computer Science Undergraduate" />
     <meta property="og:description" content="Computer Science undergraduate at SLIIT exploring software engineering, distributed systems, DevOps and reliable software development." />
+    <meta name="twitter:title" content="Kaveesha Gunarathne | Computer Science Undergraduate" />
+    <meta name="twitter:description" content="Technical case studies in distributed systems, backend resilience and DevOps." />
   </head>
   <body>
     <div id="root"></div>

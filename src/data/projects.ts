@@ -1,11 +1,20 @@
+import type { PortfolioImage } from './media'
+
 export interface Project {
   id: string
   title: string
+  category: string
   subtitle?: string
   overview: string
+  problem: string
+  implementation: string[]
+  challenges: string
+  outcomes: string
+  lessons: string
   contributions: string[]
   technologies: string[]
-  images?: { src: string; alt: string; width: number; height: number }[]
+  accent?: 'indigo' | 'violet' | 'teal'
+  images?: PortfolioImage[]
   repository?: string
   demo?: string
   documentation?: string
@@ -14,9 +23,20 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 'eventpulse',
+    repository: 'https://github.com/KaveeshaGunarathne/EventPulse',
+    accent: 'indigo',
     title: 'EventPulse',
+    category: 'Distributed systems',
     subtitle: 'Distributed Event-Driven Platform',
     overview: 'A distributed event-driven platform with automated development pipelines, asynchronous messaging and application observability.',
+    problem: 'How can services exchange events asynchronously while keeping deployments repeatable and making service health visible?',
+    challenges: 'Keep message processing reliable when delivery is repeated, and make service health visible across a distributed deployment.',
+    outcomes: 'The project included Kafka workflows, automated testing and Azure deployment in GitHub Actions, and Grafana dashboards for health, latency and throughput.',
+    lessons: 'The outbox and idempotent consumers address different parts of reliability. One ties events to state changes, and the other makes repeated delivery safe to process.',
+    implementation: [
+      'Kafka handles asynchronous workflows. The Transactional Outbox pattern keeps event records tied to state changes, and idempotent consumers account for repeated delivery.',
+      'GitHub Actions automates testing, Docker builds and Azure deployments. Prometheus scrapes metrics that Grafana displays for health, latency and throughput.',
+    ],
     contributions: [
       'Prepared the Software Requirements Specification and documented system requirements.',
       'Organised the product backlog for Agile sprint planning.',
@@ -28,9 +48,20 @@ export const projects: Project[] = [
   },
   {
     id: 'learnlink',
+    repository: 'https://github.com/KaveeshaGunarathne/Y2S2SE_project_SchoolBoard',
+    accent: 'violet',
     title: 'LearnLink',
+    category: 'Backend resilience',
     subtitle: 'Resilient Web Platform & Data Infrastructure',
     overview: 'A web platform exploring backend resilience, caching, automated testing and development environment automation.',
+    problem: 'How can the backend keep serving requests during cache outages and make setup repeatable across Windows and Linux?',
+    challenges: 'Handle an unavailable cache and maintain repeatable setup steps across Windows and Linux.',
+    outcomes: 'The backend included a PostgreSQL fallback, automated tests and health checks. Bash and PowerShell scripts supported setup on both platforms.',
+    lessons: 'A cache fallback is a separate execution path worth testing. Health checks and repeatable setup scripts make that behaviour easier to inspect.',
+    implementation: [
+      'The Spring Boot backend uses Redis for caching and falls back to PostgreSQL when the cache is unavailable.',
+      'Automated tests and Spring Boot Actuator support verification and health checks. Bash and PowerShell automate builds and environment setup.',
+    ],
     contributions: [
       'Implemented Redis caching with PostgreSQL fallback during cache outages.',
       'Built automated test suites and configured Spring Boot Actuator health checks.',
@@ -41,8 +72,19 @@ export const projects: Project[] = [
   },
   {
     id: 'payment-consensus',
+    repository: 'https://github.com/KaveeshaGunarathne/distributed-payment-system',
+    accent: 'teal',
     title: 'Distributed Payment Consensus System',
+    category: 'Distributed payments',
     overview: 'A distributed payment project exploring fault tolerance, state replication and event-driven communication.',
+    problem: 'How can multiple nodes agree on payment state and handle scenarios where parts of the network cannot communicate?',
+    challenges: 'Coordinate replicated payment state across multiple nodes in network partition scenarios.',
+    outcomes: 'The project included a Java Raft consensus engine, Dockerised multi-node services, and Kafka-based event processing.',
+    lessons: 'Consensus and event delivery solve different problems. Raft coordinates agreement on state, while Kafka carries events between components.',
+    implementation: [
+      'A Java payment consensus engine uses Raft to explore agreement and state replication across nodes, including network partition scenarios.',
+      'Docker runs the multi-node services, while Apache Kafka handles event-driven processing.',
+    ],
     contributions: [
       'Implemented a payment consensus engine using Raft.',
       'Worked with state replication and network partition scenarios.',

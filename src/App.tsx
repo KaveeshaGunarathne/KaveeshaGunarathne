@@ -1,24 +1,45 @@
+import { LazyMotion, domMax } from 'motion/react'
+import { useRef } from 'react'
 import { Navbar } from './components/layout/Navbar'
 import { Footer } from './components/layout/Footer'
+import { StickyLayer } from './components/layout/StickyLayer'
 import { Hero } from './sections/Hero'
 import { About } from './sections/About'
 import { Projects } from './sections/Projects'
 import { Skills } from './sections/Skills'
+import { Experience } from './sections/Experience'
 import { Contact } from './sections/Contact'
 
 export function App() {
+  const hero = useRef<HTMLDivElement>(null)
+  const about = useRef<HTMLDivElement>(null)
+  const projects = useRef<HTMLDivElement>(null)
+  const skills = useRef<HTMLDivElement>(null)
+  const experience = useRef<HTMLDivElement>(null)
+  const contact = useRef<HTMLDivElement>(null)
+
   return (
     <>
-      <div id="top" tabIndex={-1}>
-        <a className="skip-link" href="#main-content">Skip to content</a>
-        <Navbar />
-      </div>
+      <div id="top" tabIndex={-1} />
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <Navbar />
       <main id="main-content" tabIndex={-1}>
-        <Hero />
-        <About />
-        <Projects />
-        <Skills />
-        <Contact />
+        <LazyMotion features={domMax} strict>
+          <div className="section-stack">
+            <div ref={hero} className="stack-anchor" />
+            <StickyLayer start={hero} next={about} tone="hero"><Hero /></StickyLayer>
+            <div ref={about} id="about" className="stack-anchor" tabIndex={-1} />
+            <StickyLayer start={about} next={projects} tone="about"><About /></StickyLayer>
+            <div ref={projects} id="projects" className="stack-anchor" tabIndex={-1} />
+            <StickyLayer start={projects} next={skills} tone="projects"><Projects /></StickyLayer>
+            <div ref={skills} id="skills" className="stack-anchor" tabIndex={-1} />
+            <StickyLayer start={skills} next={experience} tone="skills"><Skills /></StickyLayer>
+            <div ref={experience} id="experience" className="stack-anchor" tabIndex={-1} />
+            <StickyLayer start={experience} next={contact} tone="experience"><Experience /></StickyLayer>
+            <div ref={contact} id="contact" className="stack-anchor" tabIndex={-1} />
+            <div className="stack-layer stack-contact"><Contact /></div>
+          </div>
+        </LazyMotion>
       </main>
       <Footer />
     </>
