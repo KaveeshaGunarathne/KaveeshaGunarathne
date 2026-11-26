@@ -18,6 +18,7 @@
   --violet: light-dark(#7238ab, #d2a7ff);
   --teal: light-dark(#0a6965, #78d7cb);
   --amber: light-dark(#8a490b, #ffc27b);
+  --iris: light-dark(#465087, #bec9ff);
   --border: light-dark(#dce1f0, #353e56);
   --dot: light-dark(#a4aacf, #6d77a2);
   --action-start: #4141ae;
@@ -399,6 +400,7 @@
 .project-accent[data-accent="violet"] { --accent: var(--violet); }
 .project-accent[data-accent="teal"] { --accent: var(--teal); }
 .project-accent[data-accent="amber"] { --accent: var(--amber); }
+.project-accent[data-accent="iris"] { --accent: var(--iris); }
 .project-card {
   position: relative;
   display: grid;

@@ -15,7 +15,7 @@ export interface Project {
   lessons: string
   contributions: string[]
   technologies: string[]
-  accent?: 'indigo' | 'violet' | 'teal' | 'amber'
+  accent?: 'indigo' | 'violet' | 'teal' | 'amber' | 'iris'
   images?: PortfolioImage[]
   repository?: string
   demo?: string
@@ -120,5 +120,32 @@ export const projects: Project[] = [
       'Collaborated with team members on module integration.',
     ],
     technologies: ['Java', 'Spring Boot', 'React.js', 'MySQL', 'Postman', 'UML'],
+  },
+  {
+    id: 'bcd-mini-processor',
+    accent: 'iris',
+    title: 'Mini-Processor',
+    subtitle: 'BCD Arithmetic & Digital Logic Design',
+    category: 'Computer Architecture · Digital Electronics · Hardware Simulation',
+    context: 'Individual academic project · IE1044 Digital Electronics · 2025',
+    overview: 'A modular arithmetic processor simulated in Proteus. It adds, subtracts and multiplies single-digit Binary Coded Decimal (BCD) inputs and displays results across two decimal digits.',
+    problem: 'Build a modular digital logic circuit that performs three arithmetic operations on decimal inputs and presents the result on seven-segment displays.',
+    implementation: [
+      'Gate-level full adders and BCD correction logic handle decimal addition. The subtraction path uses two’s complement arithmetic and detects negative results.',
+      'The multiplication path forms partial products and uses Double Dabble to convert the binary result back to BCD.',
+      'A hierarchical 4-to-1, 8-bit multiplexer selects the arithmetic output. Registers, seven-segment displays and status indicators complete the simulated design.',
+    ],
+    challenges: 'Correct invalid BCD results, convert binary products to BCD, resolve logic contention in Proteus and keep the display output stable.',
+    outcomes: 'I simulated, tested and debugged the arithmetic circuits and integrated processor in Proteus. The design included an overflow indicator. Valid single-digit inputs cannot exceed the two-digit display range, so these inputs did not verify an overflow condition.',
+    lessons: 'Testing arithmetic modules independently helps separate conversion and correction errors from integration issues such as logic contention and display instability.',
+    contributions: [
+      'Designed full adders from fundamental logic gates and implemented BCD correction.',
+      'Designed two’s complement subtraction with negative result detection.',
+      'Implemented multiplication with partial products and binary-to-BCD conversion with Double Dabble.',
+      'Designed a hierarchical 4-to-1, 8-bit multiplexer for operation selection.',
+      'Integrated arithmetic units, registers, seven-segment displays and status indicators.',
+      'Simulated, tested and debugged individual circuits and the integrated processor.',
+    ],
+    technologies: ['Proteus', 'Digital Logic Gates', 'BCD Arithmetic', 'Multiplexers', 'Integrated Circuits', 'Registers', 'Combinational Logic'],
   },
 ]
