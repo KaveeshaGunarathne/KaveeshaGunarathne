@@ -17,6 +17,7 @@ interface Profile {
   resume?: string
   photo?: PortfolioImage
   achievements: { label: string; value: string }[]
+  exploring?: string[]
 }
 
 export const profile: Profile = {

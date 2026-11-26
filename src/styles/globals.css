@@ -655,6 +655,15 @@ html:has(.media-dialog:modal) { overflow: hidden; }
 .experience-group .experience-meta { margin: .13rem 0 .35rem; color: var(--accent); }
 .experience-group img { margin-top: .45rem; border-radius: .4rem; }
 .experience-group a { color: var(--accent); font-size: .875rem; text-decoration: underline; text-underline-offset: .2em; }
+.portfolio-journey, .portfolio-exploring { margin-top: 1rem; padding: .75rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.portfolio-journey summary { display: flex; justify-content: space-between; align-items: center; gap: .7rem; color: var(--accent); cursor: pointer; font-weight: 650; }
+.portfolio-journey summary::-webkit-details-marker { display: none; }
+.portfolio-journey summary svg { flex: none; transition: rotate var(--transition); }
+.portfolio-journey[open] summary svg { rotate: 180deg; }
+.portfolio-journey ol { display: grid; gap: .75rem; margin-top: 1rem; }
+.portfolio-journey li { display: grid; gap: .1rem; border-inline-start: 2px solid var(--border); padding-inline-start: .65rem; font-size: .875rem; }
+.portfolio-journey li span { color: var(--accent); font-weight: 650; }
+@media (min-width: 48rem) { .portfolio-journey ol { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 42rem) {
   .experience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .experience-grid > :last-child { grid-column: 1 / -1; }

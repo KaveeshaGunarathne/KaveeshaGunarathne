@@ -1,7 +1,8 @@
-import { Award, BriefcaseBusiness, Users } from 'lucide-react'
+import { Award, BriefcaseBusiness, ChevronDown, Users } from 'lucide-react'
 import { lazy, Suspense } from 'react'
 import { Reveal } from '../components/ui/Reveal'
-import { certifications, leadership, work } from '../data/experience'
+import { certifications, journey, leadership, work } from '../data/experience'
+import { profile } from '../data/profile'
 
 const MediaGallery = lazy(() => import('../components/ui/MediaGallery'))
 
@@ -57,6 +58,22 @@ export function Experience() {
           </section>
         </Reveal>
       </div>
+      {!!journey.length && (
+        <details className="portfolio-journey">
+          <summary>Academic and professional journey <ChevronDown size={17} aria-hidden="true" /></summary>
+          <ol>
+            {journey.map(({ period, title, detail }) => (
+              <li key={title}><span>{period}</span><strong>{title}</strong><p>{detail}</p></li>
+            ))}
+          </ol>
+        </details>
+      )}
+      {!!profile.exploring?.length && (
+        <div className="portfolio-exploring">
+          <h3>Currently exploring</h3>
+          <ul className="technologies">{profile.exploring.map((topic) => <li key={topic}>{topic}</li>)}</ul>
+        </div>
+      )}
     </section>
   )
 }
