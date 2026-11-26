@@ -81,10 +81,19 @@ export function ProjectDialog({ dialog, project, reduced, onClose, onExitComplet
                     {project.context && <p className="project-dialog-context">{project.context}</p>}
                     {project.role && <p><strong>My role</strong> · {project.role}</p>}
                     <p>{project.overview}</p>
-                    {project.repository && (
-                      <a className="button button-primary project-dialog-github" href={project.repository} target="_blank" rel="noopener noreferrer">
-                        <SocialIcon name="github" /> View on GitHub <ArrowUpRight size={16} aria-hidden="true" />
-                      </a>
+                    {(project.repository || project.relatedRepository) && (
+                      <div className="project-dialog-repositories">
+                        {project.repository && (
+                          <a className="button button-primary project-dialog-github" href={project.repository} target="_blank" rel="noopener noreferrer">
+                            <SocialIcon name="github" /> View on GitHub <ArrowUpRight size={16} aria-hidden="true" />
+                          </a>
+                        )}
+                        {project.relatedRepository && (
+                          <a className="button button-secondary" href={project.relatedRepository.url} target="_blank" rel="noopener noreferrer">
+                            {project.relatedRepository.label} <ArrowUpRight size={16} aria-hidden="true" />
+                          </a>
+                        )}
+                      </div>
                     )}
                   </header>
                   <Suspense fallback={<p role="status">Loading case study…</p>}>

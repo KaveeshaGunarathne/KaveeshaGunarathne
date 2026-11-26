@@ -579,7 +579,7 @@
 .project-dialog-content { padding: clamp(1.15rem, 4vw, 2.5rem); }
 .project-dialog-intro h2 { max-width: 22ch; }
 .project-dialog-intro > p { margin-top: .7rem; }
-.project-dialog-github { margin-top: 1.1rem; }
+.project-dialog-repositories { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; }
 .project-dialog-intro .project-dialog-subtitle { color: var(--accent); font-weight: 600; }
 .project-dialog-intro .project-dialog-context { font-size: .875rem; }
 .project-dialog-content > section {
@@ -592,9 +592,14 @@
 .project-dialog-content .contributions { margin-bottom: 0; }
 @media (min-width: 40rem) {
   .project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-list[data-count="5"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .project-list[data-count="5"] > * { grid-column: span 2; min-width: 0; }
+  .project-list[data-count="5"] > :last-child { grid-column: 2 / span 2; }
 }
 @media (min-width: 56rem) {
   .project-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .project-list[data-count="5"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .project-list[data-count="5"] > :nth-child(n+4) { grid-column: span 3; }
   .project-cover { min-height: 7.5rem; }
 }
 .project-previews { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .85rem; margin-top: 1rem; }

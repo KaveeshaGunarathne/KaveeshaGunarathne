@@ -26,12 +26,12 @@ const responses: Record<Exclude<Command, 'clear' | 'exit'>, () => string[]> = {
   help: () => names.map((name) => `${name} — ${commands[name]}`),
   whoami: () => [profile.name, profile.role, profile.introduction],
   skills: () => skills.map(({ category, items }) => `${category}: ${items.join(', ')}`),
-  projects: () => projects.map(({ title, overview }) => `${title} — ${overview}`),
+  projects: () => projects.map(({ title, subtitle, overview }) => `${title}${subtitle ? ` — ${subtitle}` : ''}: ${overview}`),
   education: () => [profile.degree, profile.university, `Expected graduation: ${profile.graduation}`, ...profile.achievements.map(({ label, value }) => `${label}: ${value}`)],
   experience: () => [...work.map(({ title, organisation, period }) => `${title}, ${organisation} (${period})`), ...leadership.map(({ organisation, role }) => `${role}, ${organisation}`)],
   contact: () => [profile.email, profile.phone.label],
   social: () => [profile.github, profile.linkedin].filter((url): url is string => Boolean(url)),
-  status: () => ['Portfolio interactive mode', 'Commands display predefined portfolio information.'],
+  status: () => ['Portfolio interactive mode', `${projects.length} selected projects`, 'Commands display predefined portfolio information.'],
 }
 
 export default function DeveloperTerminal({ onClose }: { onClose: () => void }) {

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { projects } from '../src/data/projects'
 
 test.beforeEach(async ({ page }) => {
   await page.route('https://api.github.com/**', (route) => route.fulfill({ json: [] }))
@@ -25,15 +26,27 @@ test('theme switching persists on reload', async ({ page }) => {
   await expect(toggle).toHaveAttribute('aria-pressed', 'true')
 })
 
-test('all three case studies open and Escape restores their trigger', async ({ page }) => {
+test('all five case studies open and Escape restores their trigger', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.getByRole('link', { name: 'View Projects' }).click()
-  for (const title of ['EventPulse', 'LearnLink', 'Distributed Payment Consensus System']) {
+  await expect(page.locator('.project-card')).toHaveCount(5)
+  for (const { title, repository, relatedRepository } of projects) {
     const trigger = page.getByRole('button', { name: `Explore ${title}`, exact: true })
     await trigger.click()
     const dialog = page.getByRole('dialog', { name: title })
     await expect(dialog.getByRole('heading', { name: 'Technical implementation' })).toBeVisible()
-    await expect(dialog.getByRole('link', { name: 'View on GitHub' })).toHaveAttribute('target', '_blank')
+    const github = dialog.getByRole('link', { name: 'View on GitHub' })
+    if (repository) {
+      await expect(github).toHaveAttribute('href', repository)
+      await expect(github).toHaveAttribute('target', '_blank')
+    } else {
+      await expect(github).toHaveCount(0)
+    }
+    if (relatedRepository) {
+      const related = dialog.getByRole('link', { name: relatedRepository.label })
+      await expect(related).toHaveAttribute('href', relatedRepository.url)
+      await expect(related).toHaveAttribute('target', '_blank')
+    }
     await expect(dialog.getByRole('button', { name: 'Close project' })).toBeFocused()
     await page.keyboard.press('Escape')
     await expect(dialog).toBeHidden()
@@ -57,6 +70,10 @@ test('terminal runs predefined commands, suggests matches, and recalls history',
   await field.fill('whoami && echo arbitrary')
   await field.press('Enter')
   await expect(output).toContainText('Unknown command')
+  await field.fill('projects')
+  await field.press('Enter')
+  await expect(output).toContainText('Eagle Horizon')
+  await expect(output).toContainText('BCD Arithmetic & Digital Logic Design')
   await field.fill('clear')
   await field.press('Enter')
   await expect(output).not.toContainText('Kaveesha Gunarathne')
@@ -77,10 +94,10 @@ test('command palette filters with the global shortcut and opens a project', asy
   await search.press('Escape')
   await expect(open).toBeFocused()
   await page.keyboard.press('Meta+k')
-  await search.fill('LearnLink')
+  await search.fill('BCD')
   await search.press('ArrowDown')
   await search.press('Enter')
-  await expect(page.getByRole('dialog', { name: 'LearnLink' })).toBeVisible()
+  await expect(page.getByRole('dialog', { name: 'Mini-Processor' })).toBeVisible()
 })
 
 test('decorative animations pause offscreen and respect reduced motion', async ({ page }) => {

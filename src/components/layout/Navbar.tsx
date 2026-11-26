@@ -110,7 +110,7 @@ export function Navbar() {
     ...projects.map((project) => ({
       label: project.title,
       detail: 'Project case study',
-      keywords: project.technologies.join(' '),
+      keywords: [project.subtitle, project.category, project.context, ...project.technologies].filter(Boolean).join(' '),
       execute: () => requestAnimationFrame(() => {
         document.getElementById('projects')?.scrollIntoView({ behavior: 'instant' })
         const trigger = document.getElementById(`open-project-${project.id}`)

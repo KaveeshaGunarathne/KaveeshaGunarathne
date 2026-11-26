@@ -18,6 +18,7 @@ export interface Project {
   accent?: 'indigo' | 'violet' | 'teal' | 'amber' | 'iris'
   images?: PortfolioImage[]
   repository?: string
+  relatedRepository?: { label: string; url: string }
   demo?: string
   documentation?: string
 }
@@ -97,6 +98,8 @@ export const projects: Project[] = [
   },
   {
     id: 'eagle-horizon',
+    repository: 'https://github.com/KaveeshaGunarathne/eagle_horizon_BE',
+    relatedRepository: { label: 'Frontend repository', url: 'https://github.com/KaveeshaGunarathne/eagle_horizon_FE' },
     accent: 'amber',
     title: 'Eagle Horizon',
     subtitle: 'Hardware Retail & Rental Management System',
