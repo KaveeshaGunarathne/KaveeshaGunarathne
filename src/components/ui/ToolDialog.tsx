@@ -25,6 +25,17 @@ export function ToolDialog({ title, children, onClose }: { title: string; childr
       aria-labelledby={titleId}
       onCancel={(event) => { event.preventDefault(); onClose() }}
       onClick={(event) => { if (event.target === event.currentTarget) onClose() }}
+      onKeyDown={(event) => {
+        if (event.key !== 'Tab' || event.defaultPrevented) return
+        const controls = event.currentTarget.querySelectorAll<HTMLElement>('button, input, [tabindex="0"]')
+        const first = controls[0]
+        const last = controls[controls.length - 1]
+        if (document.activeElement === (event.shiftKey ? first : last)) {
+          event.preventDefault()
+          const target = event.shiftKey ? last : first
+          target?.focus({ preventScroll: true })
+        }
+      }}
     >
       <div className="tool-dialog-inner">
         <header>

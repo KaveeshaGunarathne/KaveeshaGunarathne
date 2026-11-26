@@ -5,6 +5,7 @@ import { SocialIcon } from './SocialIcon'
 const eventLabels = { PushEvent: 'Push', PullRequestEvent: 'Pull request', IssuesEvent: 'Issue', CreateEvent: 'Created branch, tag, or repository' } as const
 type Activity = { id: string; label: string; repository: string; date: string }
 type Feed = { status: 'waiting' | 'loading' | 'error' } | { status: 'ready'; entries: Activity[] }
+const dateFormatter = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 
 function readEvents(data: unknown): Activity[] {
   if (!Array.isArray(data)) throw new Error('Unexpected GitHub response')
@@ -55,7 +56,7 @@ export default function GitHubActivity({ profileUrl }: { profileUrl: string }) {
   return (
     <section ref={section} className="github-activity" aria-labelledby="github-activity-heading">
       <h3 id="github-activity-heading"><SocialIcon name="github" /> GitHub activity</h3>
-      <div aria-live="polite">
+      <div className="github-feed" aria-live="polite">
         {feed.status === 'loading' && <p>Loading recent public activity…</p>}
         {feed.status === 'error' && <p>Recent activity is temporarily unavailable.</p>}
         {feed.status === 'ready' && (feed.entries.length
@@ -63,7 +64,7 @@ export default function GitHubActivity({ profileUrl }: { profileUrl: string }) {
             <li key={entry.id}>
               <span>{entry.label}</span>
               <a href={`https://github.com/${entry.repository}`} target="_blank" rel="noopener noreferrer">{entry.repository}</a>
-              <time dateTime={entry.date}>{new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(entry.date))}</time>
+              <time dateTime={entry.date}>{dateFormatter.format(new Date(entry.date))}</time>
             </li>
           ))}</ul>
           : <p>No recent public contributions are available.</p>)}

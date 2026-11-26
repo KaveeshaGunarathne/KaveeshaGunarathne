@@ -1,19 +1,19 @@
-import { useMotionValue, useScroll, useTransform, type MotionStyle } from 'motion/react'
+import { useMotionValue, useTransform, type MotionStyle, type MotionValue } from 'motion/react'
 import * as m from 'motion/react-m'
 import { useEffect, useRef, type ReactNode, type RefObject } from 'react'
 
 interface StickyLayerProps {
   children: ReactNode
+  scrollY: MotionValue<number>
   start: RefObject<HTMLDivElement | null>
   next: RefObject<HTMLDivElement | null>
   tone: 'hero' | 'about' | 'projects' | 'skills' | 'experience'
 }
 
-export function StickyLayer({ children, start, next, tone }: StickyLayerProps) {
+export function StickyLayer({ children, scrollY, start, next, tone }: StickyLayerProps) {
   const layer = useRef<HTMLDivElement>(null)
   const overlapStart = useMotionValue(0)
   const overlapEnd = useMotionValue(0)
-  const { scrollY } = useScroll()
   const progress = useTransform(() => {
     const position = scrollY.get()
     const start = overlapStart.get()
@@ -46,15 +46,24 @@ export function StickyLayer({ children, start, next, tone }: StickyLayerProps) {
       overlapEnd.set(Math.min(boundary - headerHeight, maxScroll))
     }
 
-    const observer = new ResizeObserver(measure)
+    let frame = 0
+    const schedule = () => {
+      if (frame) return
+      frame = window.requestAnimationFrame(() => {
+        frame = 0
+        measure()
+      })
+    }
+    const observer = new ResizeObserver(schedule)
     observer.observe(surface)
     observer.observe(header)
     observer.observe(document.body)
-    window.addEventListener('resize', measure)
+    window.addEventListener('resize', schedule, { passive: true })
     measure()
     return () => {
       observer.disconnect()
-      window.removeEventListener('resize', measure)
+      window.removeEventListener('resize', schedule)
+      window.cancelAnimationFrame(frame)
     }
   }, [next, overlapStart, overlapEnd])
 

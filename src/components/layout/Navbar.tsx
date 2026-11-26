@@ -53,6 +53,7 @@ export function Navbar() {
   useEffect(() => {
     const anchors = sections.map(section => document.getElementById(section.toLowerCase())).reverse()
     let frame = 0
+    let lastSection = ''
 
     function update() {
       frame = 0
@@ -63,7 +64,11 @@ export function Navbar() {
 
       const marker = Math.min(200, window.innerHeight * 0.35)
       const current = anchors.find(anchor => anchor && anchor.getBoundingClientRect().top <= marker)
-      setActiveSection(ratio >= 0.999 ? 'contact' : current?.id ?? '')
+      const section = ratio >= 0.999 ? 'contact' : current?.id ?? ''
+      if (section !== lastSection) {
+        lastSection = section
+        setActiveSection(section)
+      }
     }
 
     function schedule() {
@@ -94,7 +99,7 @@ export function Navbar() {
     }
   }
 
-  const actions: PaletteAction[] = [
+  const actions: PaletteAction[] = palette ? [
     { label: 'Home', detail: 'Section', execute: () => requestAnimationFrame(() => goToSection('top')) },
     ...sections.map((section) => ({
       label: section,
@@ -120,7 +125,7 @@ export function Navbar() {
     { label: dark ? 'Use light theme' : 'Use dark theme', detail: 'Appearance', keywords: 'toggle switch theme', execute: switchTheme },
     { label: 'Developer terminal', detail: 'Tool', execute: () => requestAnimationFrame(() => setTerminal(true)) },
     ...(profile.resume ? [{ label: 'View Résumé', detail: 'Document', keywords: 'resume cv', execute: () => window.open(profile.resume, '_blank', 'noopener,noreferrer') }] : []),
-  ]
+  ] : []
 
   return (
     <header className="site-header" onKeyDown={(event) => {
