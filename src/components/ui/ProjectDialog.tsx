@@ -78,6 +78,8 @@ export function ProjectDialog({ dialog, project, reduced, onClose, onExitComplet
                   <header className="project-dialog-intro">
                     <h2 id="project-dialog-title">{project.title}</h2>
                     {project.subtitle && <p className="project-dialog-subtitle">{project.subtitle}</p>}
+                    {project.context && <p className="project-dialog-context">{project.context}</p>}
+                    {project.role && <p><strong>My role</strong> · {project.role}</p>}
                     <p>{project.overview}</p>
                     {project.repository && (
                       <a className="button button-primary project-dialog-github" href={project.repository} target="_blank" rel="noopener noreferrer">

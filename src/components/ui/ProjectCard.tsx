@@ -1,9 +1,9 @@
-import { ArrowUpRight, Network, Layers3, Server } from 'lucide-react'
+import { ArrowUpRight, Network, Layers3, Server, Store } from 'lucide-react'
 import * as m from 'motion/react-m'
 import type { Project } from '../../data/projects'
 import { SocialIcon } from './SocialIcon'
 
-const symbols = { indigo: Network, violet: Layers3, teal: Server }
+const symbols = { indigo: Network, violet: Layers3, teal: Server, amber: Store }
 
 interface ProjectCardProps {
   project: Project

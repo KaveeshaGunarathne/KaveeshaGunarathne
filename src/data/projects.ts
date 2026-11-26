@@ -5,6 +5,8 @@ export interface Project {
   title: string
   category: string
   subtitle?: string
+  context?: string
+  role?: string
   overview: string
   problem: string
   implementation: string[]
@@ -13,7 +15,7 @@ export interface Project {
   lessons: string
   contributions: string[]
   technologies: string[]
-  accent?: 'indigo' | 'violet' | 'teal'
+  accent?: 'indigo' | 'violet' | 'teal' | 'amber'
   images?: PortfolioImage[]
   repository?: string
   demo?: string
@@ -92,5 +94,31 @@ export const projects: Project[] = [
       'Implemented event-driven processing with Apache Kafka.',
     ],
     technologies: ['Java', 'Apache Kafka', 'Docker', 'Raft Consensus'],
+  },
+  {
+    id: 'eagle-horizon',
+    accent: 'amber',
+    title: 'Eagle Horizon',
+    subtitle: 'Hardware Retail & Rental Management System',
+    category: 'Full-Stack Development · Object-Oriented Design · Business Applications',
+    context: 'Academic group project · SE2012 Object-Oriented Design and Analysis · 2025',
+    role: 'Retail Management Module Developer',
+    overview: 'A full-stack platform for a hardware store that brings retail product management, tool rentals, user administration, shopping cart operations and payments into one system.',
+    problem: 'Give a hardware store a single system for selling products and renting tools while supporting the different tasks of customers and administrators.',
+    implementation: [
+      'The team used Java, Spring Boot, React and MySQL for the platform. The retail module covered product creation, viewing and search, with workflows for price, stock, category and availability.',
+      'UML activity diagrams and use case scenarios modelled customer and administrator workflows before the retail module was integrated with the rest of the system.',
+    ],
+    challenges: 'Translate store requirements into object-oriented workflows and define responsibilities across the retail module and the wider platform.',
+    outcomes: 'The group project brought retail, rentals, user administration, cart operations and payments together. My implementation focused on creating, viewing and searching retail products.',
+    lessons: 'Activity diagrams and use cases helped connect business rules to specific customer and administrator actions.',
+    contributions: [
+      'Developed product creation, viewing and search functionality.',
+      'Designed product management workflows for pricing, inventory, categories and availability.',
+      'Modelled customer and administrator interactions with UML activity diagrams and use case scenarios.',
+      'Applied object-oriented design principles to translate business requirements into software functionality.',
+      'Collaborated with team members on module integration.',
+    ],
+    technologies: ['Java', 'Spring Boot', 'React.js', 'MySQL', 'Postman', 'UML'],
   },
 ]

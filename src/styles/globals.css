@@ -17,6 +17,7 @@
   --indigo: light-dark(#4544b7, #adaeff);
   --violet: light-dark(#7238ab, #d2a7ff);
   --teal: light-dark(#0a6965, #78d7cb);
+  --amber: light-dark(#8a490b, #ffc27b);
   --border: light-dark(#dce1f0, #353e56);
   --dot: light-dark(#a4aacf, #6d77a2);
   --action-start: #4141ae;
@@ -397,6 +398,7 @@
 }
 .project-accent[data-accent="violet"] { --accent: var(--violet); }
 .project-accent[data-accent="teal"] { --accent: var(--teal); }
+.project-accent[data-accent="amber"] { --accent: var(--amber); }
 .project-card {
   position: relative;
   display: grid;
@@ -577,6 +579,7 @@
 .project-dialog-intro > p { margin-top: .7rem; }
 .project-dialog-github { margin-top: 1.1rem; }
 .project-dialog-intro .project-dialog-subtitle { color: var(--accent); font-weight: 600; }
+.project-dialog-intro .project-dialog-context { font-size: .875rem; }
 .project-dialog-content > section {
   margin-top: 1.4rem;
   padding-top: 1.15rem;
