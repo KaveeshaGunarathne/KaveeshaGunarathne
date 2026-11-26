@@ -34,7 +34,7 @@ Set `PLAYWRIGHT_CHANNEL=msedge` to use an installed Microsoft Edge instead of Pl
 
 ## Customise the site
 
-The gallery leads with EventPulse, LearnLink and Distributed Payment Consensus System. Eagle Horizon and Mini-Processor complete the second row on desktop. The terminal and command palette read from the same project data.
+The gallery leads with EventPulse, LearnLink and Distributed Payment Consensus System. Eagle Horizon, Mini-Processor and Robotic Vacuum Cleaner complete the second row on desktop. The terminal and command palette read from the same project data.
 
 - Edit the light and dark colour pairs, gradients, typography and spacing in `src/styles/globals.css`. The theme starts with the device preference and remembers a manual choice. For a full accent update, also update the favicon fill in `public/favicon.svg`.
 - Edit the biography, education and email in `src/data/profile.ts`. Add full `https://` URLs to the optional `github` and `linkedin` fields to show both links.

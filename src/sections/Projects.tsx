@@ -68,7 +68,7 @@ export function Projects() {
     <LayoutGroup id="project-gallery">
       <section className="container content-section" aria-labelledby="projects-heading">
         <Reveal><h2 id="projects-heading">Selected projects</h2></Reveal>
-        <div className="project-list" data-count={projects.length}>
+        <div className="project-list">
           {projects.map((project) => (
             <Reveal key={project.id}>
               <ProjectCard project={project} reduced={reduced} onOpen={open} />

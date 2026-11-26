@@ -26,11 +26,11 @@ test('theme switching persists on reload', async ({ page }) => {
   await expect(toggle).toHaveAttribute('aria-pressed', 'true')
 })
 
-test('all five case studies open and Escape restores their trigger', async ({ page }) => {
+test('all six case studies open and Escape restores their trigger', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.getByRole('link', { name: 'View Projects' }).click()
-  await expect(page.locator('.project-card')).toHaveCount(5)
-  for (const { title, repository, relatedRepository } of projects) {
+  await expect(page.locator('.project-card')).toHaveCount(6)
+  for (const { title, repository, relatedRepository, images } of projects) {
     const trigger = page.getByRole('button', { name: `Explore ${title}`, exact: true })
     await trigger.click()
     const dialog = page.getByRole('dialog', { name: title })
@@ -48,6 +48,16 @@ test('all five case studies open and Escape restores their trigger', async ({ pa
       await expect(related).toHaveAttribute('target', '_blank')
     }
     await expect(dialog.getByRole('button', { name: 'Close project' })).toBeFocused()
+    if (images?.length) {
+      const thumbnail = dialog.getByRole('button', { name: `Enlarge: ${images[0].alt}` })
+      await thumbnail.click()
+      const lightbox = page.getByRole('dialog', { name: `${title} project media` })
+      await expect(lightbox.getByRole('img')).toHaveAttribute('src', images[0].src)
+      await expect.poll(() => lightbox.getByRole('img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
+      await page.keyboard.press('Escape')
+      await expect(lightbox).toBeHidden()
+      await expect(thumbnail).toBeFocused()
+    }
     await page.keyboard.press('Escape')
     await expect(dialog).toBeHidden()
     await expect(trigger).toBeFocused()
@@ -74,6 +84,7 @@ test('terminal runs predefined commands, suggests matches, and recalls history',
   await field.press('Enter')
   await expect(output).toContainText('Eagle Horizon')
   await expect(output).toContainText('BCD Arithmetic & Digital Logic Design')
+  await expect(output).toContainText('Robotic Vacuum Cleaner')
   await field.fill('clear')
   await field.press('Enter')
   await expect(output).not.toContainText('Kaveesha Gunarathne')

@@ -29,16 +29,6 @@ export function About() {
           <p>Based in {profile.location}</p>
         </div>
       </div>
-      <Reveal>
-        <dl className="achievement-grid">
-          {profile.achievements.map(({ label, value }) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
-      </Reveal>
     </section>
   )
 }

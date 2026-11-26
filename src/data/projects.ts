@@ -13,7 +13,7 @@ export interface Project {
   challenges: string
   outcomes: string
   lessons: string
-  contributions: string[]
+  contributions?: string[]
   technologies: string[]
   accent?: 'indigo' | 'violet' | 'teal' | 'amber' | 'iris'
   images?: PortfolioImage[]
@@ -48,6 +48,10 @@ export const projects: Project[] = [
       'Implemented Kafka workflows using the Transactional Outbox pattern and idempotent consumers.',
     ],
     technologies: ['.NET 10', 'Docker', 'Apache Kafka', 'Azure', 'PostgreSQL', 'GitHub Actions', 'Prometheus', 'Grafana'],
+    images: [
+      { src: '/images/projects/eventpulse/marketplace.png', alt: 'EventPulse marketplace with event search, filters, and upcoming events', width: 1281, height: 903, caption: 'Event discovery and search on the marketplace homepage.' },
+      { src: '/images/projects/eventpulse/event-catalogue.png', alt: 'Full EventPulse homepage with six event cards and a footer', width: 445, height: 941, caption: 'Full-page view of the event catalogue.' },
+    ],
   },
   {
     id: 'learnlink',
@@ -123,6 +127,12 @@ export const projects: Project[] = [
       'Collaborated with team members on module integration.',
     ],
     technologies: ['Java', 'Spring Boot', 'React.js', 'MySQL', 'Postman', 'UML'],
+    images: [
+      { src: '/images/projects/eagle-horizon/storefront.png', alt: 'Eagle Horizon storefront with links to shop products and view rentals', width: 1858, height: 862, caption: 'The storefront entry point for retail products and rentals.' },
+      { src: '/images/projects/eagle-horizon/rentals.png', alt: 'Equipment rental services page with service features and an equipment search field', width: 1746, height: 862, caption: 'Customer-facing equipment rental page.' },
+      { src: '/images/projects/eagle-horizon/sign-in.png', alt: 'Eagle Horizon sign-in screen with blank username and password fields', width: 1831, height: 847, caption: 'Account sign-in interface.' },
+      { src: '/images/projects/eagle-horizon/site-footer.png', alt: 'Eagle Horizon footer with quick links, product categories, and business hours', width: 1881, height: 857, caption: 'Storefront footer and site navigation.' },
+    ],
   },
   {
     id: 'bcd-mini-processor',
@@ -150,5 +160,31 @@ export const projects: Project[] = [
       'Simulated, tested and debugged individual circuits and the integrated processor.',
     ],
     technologies: ['Proteus', 'Digital Logic Gates', 'BCD Arithmetic', 'Multiplexers', 'Integrated Circuits', 'Registers', 'Combinational Logic'],
+    images: [
+      { src: '/images/projects/bcd-mini-processor/proteus-overview.png', alt: 'Integrated Proteus circuit with two decimal inputs, operation switches, and a two-digit answer display', width: 647, height: 382, caption: 'Integrated Mini-Processor simulation in Proteus.' },
+      { src: '/images/projects/bcd-mini-processor/operation-selection.png', alt: 'Three Proteus screenshots showing addition, subtraction, and multiplication selected', width: 602, height: 417, caption: 'Operation selector in its three supported modes.' },
+      { src: '/images/projects/bcd-mini-processor/arithmetic-circuit.png', alt: 'Adder, multiplier, and subtractor wired to an 8-bit multiplexer and output registers', width: 552, height: 305, caption: 'Arithmetic units and output-selection wiring.' },
+    ],
+  },
+  {
+    id: 'robotic-vacuum',
+    accent: 'teal',
+    title: 'Robotic Vacuum Cleaner',
+    category: 'Robotics · Embedded Systems',
+    context: 'Academic group project · IE1004 Computational Thinking · October 2024',
+    overview: 'A robotic vacuum prototype that uses ultrasonic sensing to navigate around obstacles and a mobile app for manual control and air-quality status.',
+    problem: 'Design a compact cleaner that can navigate obstacles while running its suction system and reporting air-quality status.',
+    implementation: [
+      'The team programmed an Arduino Uno to control obstacle avoidance using an ultrasonic sensor.',
+      'An ESP32 handled manual navigation commands and air-quality status in the app. The circuit diagram shows a logic-level converter between the controller circuits.',
+    ],
+    challenges: 'The team reported reduced suction as the dustbin filled, weaker cleaning in corners, and difficulty moving on carpet.',
+    outcomes: 'The team evaluated obstacle detection and cleaning on hardwood, tile, and carpet in controlled trials. The report describes better cleaning on smooth surfaces than on carpet.',
+    lessons: 'Navigation and cleaning need separate tests. Avoiding obstacles does not guarantee good cleaning coverage, especially along edges or on uneven surfaces.',
+    technologies: ['Arduino Uno', 'ESP32', 'Ultrasonic Sensing', 'Arduino IDE'],
+    images: [
+      { src: '/images/projects/robotic-vacuum/top-view.png', alt: 'Top-view design showing the vacuum chassis, front ultrasonic sensor and suction tube', width: 614, height: 448, caption: 'Top-view design from the team report, page 25.' },
+      { src: '/images/projects/robotic-vacuum/circuit.png', alt: 'Wiring diagram showing the Arduino Uno, ultrasonic sensor, motors, ESP32, and logic-level converter', width: 982, height: 474, caption: 'Circuit diagram from the team report, page 26.' },
+    ],
   },
 ]

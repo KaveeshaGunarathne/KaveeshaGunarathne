@@ -16,7 +16,6 @@ interface Profile {
   linkedin?: string
   resume?: string
   photo?: PortfolioImage
-  achievements: { label: string; value: string }[]
   exploring?: string[]
 }
 
@@ -34,9 +33,5 @@ export const profile: Profile = {
   phone: { label: '+94 76 008 9860', href: 'tel:+94760089860' },
   github: 'https://github.com/KaveeshaGunarathne',
   linkedin: 'https://www.linkedin.com/in/kaveesha-gunarathne-oo4',
-  achievements: [
-    { label: 'Current CGPA', value: '3.32' },
-    { label: "Dean’s List semester GPA", value: '3.83' },
-    { label: "MiniAlgothon ’26", value: '4th Place' },
-  ],
+  photo: { src: '/images/profile/kaveesha-gunarathne.png', alt: 'Portrait of Kaveesha Gunarathne', width: 1122, height: 1402 },
 }

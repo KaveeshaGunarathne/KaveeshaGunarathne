@@ -46,7 +46,6 @@ export const leadership = [
 
 export const journey = [
   { period: work[0].period, title: work[0].title, detail: work[0].organisation },
-  { period: '2026', title: 'MiniAlgothon ’26', detail: 'Placed fourth in the competition.' },
   { period: 'Leadership', title: leadership[0].organisation, detail: leadership[0].role },
   { period: `Expected ${profile.graduation}`, title: profile.degree, detail: profile.university },
 ]

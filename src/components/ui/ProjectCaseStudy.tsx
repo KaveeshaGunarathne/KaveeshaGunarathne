@@ -9,12 +9,14 @@ export default function ProjectCaseStudy({ project }: { project: Project }) {
         <h3>The problem</h3>
         <p>{project.problem}</p>
       </section>
-      <section>
-        <h3>My contributions</h3>
-        <ul className="contributions">
-          {project.contributions.map((item) => <li key={item}>{item}</li>)}
-        </ul>
-      </section>
+      {!!project.contributions?.length && (
+        <section>
+          <h3>My contributions</h3>
+          <ul className="contributions">
+            {project.contributions.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </section>
+      )}
       <section>
         <h3>Technical implementation</h3>
         {project.implementation.map((item) => <p key={item}>{item}</p>)}

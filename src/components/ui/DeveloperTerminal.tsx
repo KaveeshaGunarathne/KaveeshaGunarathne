@@ -27,7 +27,7 @@ const responses: Record<Exclude<Command, 'clear' | 'exit'>, () => string[]> = {
   whoami: () => [profile.name, profile.role, profile.introduction],
   skills: () => skills.map(({ category, items }) => `${category}: ${items.join(', ')}`),
   projects: () => projects.map(({ title, subtitle, overview }) => `${title}${subtitle ? ` — ${subtitle}` : ''}: ${overview}`),
-  education: () => [profile.degree, profile.university, `Expected graduation: ${profile.graduation}`, ...profile.achievements.map(({ label, value }) => `${label}: ${value}`)],
+  education: () => [profile.degree, profile.university, `Expected graduation: ${profile.graduation}`],
   experience: () => [...work.map(({ title, organisation, period }) => `${title}, ${organisation} (${period})`), ...leadership.map(({ organisation, role }) => `${role}, ${organisation}`)],
   contact: () => [profile.email, profile.phone.label],
   social: () => [profile.github, profile.linkedin].filter((url): url is string => Boolean(url)),
