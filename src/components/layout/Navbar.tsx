@@ -1,10 +1,11 @@
-import { Menu, Moon, Sun, X } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { Menu, Moon, Sun, Terminal, X } from 'lucide-react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { profile } from '../../data/profile'
 import { BrandMark } from '../ui/BrandMark'
 
 const sections = ['About', 'Projects', 'Skills', 'Experience', 'Contact']
 const darkPreference = '(prefers-color-scheme: dark)'
+const DeveloperTerminal = lazy(() => import('../ui/DeveloperTerminal'))
 
 function isDark() {
   const theme = document.documentElement.dataset.theme
@@ -13,6 +14,7 @@ function isDark() {
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
+  const [terminal, setTerminal] = useState(false)
   const [activeSection, setActiveSection] = useState('')
   const [dark, setDark] = useState(isDark)
   const toggle = useRef<HTMLButtonElement>(null)
@@ -98,10 +100,14 @@ export function Navbar() {
             return <a key={id} href={`#${id}`} aria-current={activeSection === id ? 'location' : undefined} onClick={() => setOpen(false)}>{section}</a>
           })}
         </nav>
-        <button className="theme-toggle" type="button" aria-label="Dark mode" aria-pressed={dark} onClick={switchTheme}>
-          {dark ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
-        </button>
+        <div className="header-tools">
+          <button className="theme-toggle" type="button" aria-label="Open developer terminal" aria-haspopup="dialog" onClick={() => setTerminal(true)}><Terminal size={18} aria-hidden="true" /></button>
+          <button className="theme-toggle" type="button" aria-label="Dark mode" aria-pressed={dark} onClick={switchTheme}>
+            {dark ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
+          </button>
+        </div>
       </div>
+      {terminal && <Suspense><DeveloperTerminal onClose={() => setTerminal(false)} /></Suspense>}
     </header>
   )
 }

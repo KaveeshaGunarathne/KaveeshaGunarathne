@@ -1,0 +1,48 @@
+.header-tools { display: flex; align-items: center; gap: .4rem; }
+@media (min-width: 40rem) {
+  .header-tools { grid-column: 3; grid-row: 1; }
+  .header-tools .theme-toggle { grid-column: auto; grid-row: auto; }
+}
+html:has(.tool-dialog:modal) { overflow: hidden; }
+.tool-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(calc(100% - 1.5rem), 38rem);
+  max-height: calc(100dvh - 1.5rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 60px color-mix(in srgb, var(--shadow-color) 30%, transparent);
+}
+.tool-dialog::backdrop { background: color-mix(in srgb, var(--shadow-color) 68%, transparent); }
+.tool-dialog[open] { animation: tool-enter 160ms ease-out; }
+@keyframes tool-enter { from { opacity: .5; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .tool-dialog[open] { animation: none; } }
+.tool-dialog-inner { padding: clamp(.8rem, 3vw, 1.4rem); }
+.tool-dialog-inner > header { display: flex; justify-content: space-between; align-items: center; gap: .7rem; margin-bottom: 1rem; }
+.tool-dialog-inner h2 { font-size: clamp(1.15rem, 4vw, 1.55rem); letter-spacing: -.03em; }
+.tool-dialog-inner header button { flex: none; }
+.terminal-log {
+  min-height: 9rem;
+  max-height: 40dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: .85rem;
+  border: 1px solid var(--border);
+  border-radius: .55rem;
+  background: var(--background);
+  font: .875rem/1.5 ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+.terminal-entry { margin-top: .75rem; }
+.terminal-log .terminal-prompt, .terminal-log code { color: var(--accent); font-weight: 700; }
+.terminal-form { display: flex; align-items: center; gap: .55rem; margin-top: .8rem; }
+.terminal-form label { font-size: .85rem; font-weight: 640; }
+.terminal-form input { width: 100%; min-width: 0; border: 1px solid var(--border); border-radius: .5rem; padding: .5rem; background: var(--background); font-family: ui-monospace, monospace; }
+.terminal-suggestions { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .65rem; }
+.terminal-suggestions button { padding: .25rem .45rem; border: 1px solid var(--border); border-radius: .35rem; color: var(--accent); cursor: pointer; font: .8rem ui-monospace, monospace; }
+.terminal-suggestions button:hover { border-color: var(--accent); }
